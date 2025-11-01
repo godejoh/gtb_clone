@@ -41,36 +41,26 @@ class OnboardingScreen extends StatelessWidget {
             SizedBox(height: size.height * .1),
             Align(
               alignment: Alignment.centerRight,
-              child: Text("Skip", style: TextStyle(color: Colors.amber)),
+              child: Text(
+                "Skip",
+                style: TextStyle(color: Color(0xfff17143), fontSize: 18),
+              ),
             ),
             Spacer(),
-            Row(
-              children: [
-                Text(
-                  "All Inclusive",
-                  style: TextStyle(color: Colors.white, fontSize: 38),
-                ),
-                Icon(Icons.star, color: Colors.amber),
-              ],
+
+            CustomRow(
+              title: "All Inclusive",
+              icon: Icons.flash_on,
+              color: Color(0xfff17143),
             ),
-            Row(
-              children: [
-                Text(
-                  "Financial",
-                  style: TextStyle(color: Colors.white, fontSize: 38),
-                ),
-                Icon(Icons.wallet, color: Colors.amber),
-              ],
+            CustomRow(title: "Financial"),
+            CustomRow(
+              title: "Platform",
+              icon: Icons.rectangle,
+              color: Color(0xfff17143),
             ),
-            Row(
-              children: [
-                Text(
-                  "Platform",
-                  style: TextStyle(color: Colors.white, fontSize: 38),
-                ),
-                Icon(Icons.rectangle, color: Colors.amber),
-              ],
-            ),
+
+            SizedBox(height: size.height * .05),
             Row(
               children: [
                 Icon(Icons.circle, size: 30, color: Colors.white),
@@ -96,6 +86,40 @@ class OnboardingScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class CustomRow extends StatelessWidget {
+  final String title;
+  final IconData? icon;
+  final Color? color;
+  const CustomRow({super.key, this.icon, required this.title, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 34,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        SizedBox(width: 10),
+
+        if (icon != null)
+          CircleAvatar(
+            radius: 16,
+            backgroundColor:
+                color == null
+                    ? Color(0xfff17143)
+                    : color!.withValues(alpha: 0.2),
+            child: Icon(icon, color: color, size: 18),
+          ),
+      ],
     );
   }
 }
