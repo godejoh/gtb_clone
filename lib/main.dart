@@ -138,9 +138,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   count: items.length,
                   effect: WormEffect(),
                   onDotClicked: (index) {
-                    _controller.nextPage(
-                      duration: Duration(milliseconds: 300),
-                      curve: Curves.bounceInOut,
+                    _controller.animateToPage(
+                      index,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOut,
                     );
                   },
                 ),
